@@ -1,0 +1,991 @@
+
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Readex+Pro:wght@400;500;600;700;800&display=swap');
+
+:root {
+  --green: #173b2c;
+  --deep: #0c251b;
+  --gold: #b08a48;
+  --gold-light: #d9bd80;
+  --paper: #eee5d0;
+  --paper-light: #f8f2e5;
+  --ink: #263b2e;
+  --muted: #777565;
+  --line: rgba(176,138,72,.38);
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 95px;
+}
+
+body {
+  background: var(--deep);
+  color: var(--paper);
+  font-family: 'Readex Pro', sans-serif;
+  line-height: 1.85;
+}
+
+.site {
+  min-height: 100vh;
+  overflow: hidden;
+}
+
+/* ===== رأس المتحف ===== */
+
+header {
+  min-height: 82px;
+  padding: 12px 7%;
+  background: var(--deep);
+  border-bottom: 2px solid var(--gold);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  box-shadow: 0 8px 25px #0003;
+}
+
+.logo {
+  font-family: 'Amiri', serif;
+  color: var(--gold-light);
+  font-size: 29px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+nav a {
+  color: #e5dec9;
+  text-decoration: none;
+  font-size: 13px;
+  padding: 9px 13px;
+  border-bottom: 1px solid transparent;
+  transition: .3s;
+}
+
+nav a:hover {
+  color: var(--gold-light);
+  border-color: var(--gold);
+}
+
+/* ===== قاعة الاستقبال ===== */
+
+.hero {
+  min-height: 650px;
+  padding: 75px 9%;
+  display: grid;
+  grid-template-columns: 1.1fr .9fr;
+  align-items: center;
+  gap: 55px;
+  position: relative;
+  color: var(--ink);
+  background-color: var(--paper);
+  background-image:
+    radial-gradient(ellipse at 10% 20%, #c8b98a44, transparent 40%),
+    radial-gradient(ellipse at 90% 80%, #c8b98a55, transparent 40%);
+}
+
+.hero::before {
+  content: "۞";
+  position: absolute;
+  left: 3%;
+  top: 2%;
+  font-family: 'Amiri', serif;
+  font-size: 210px;
+  color: #ad8b4b12;
+  pointer-events: none;
+}
+
+.hero::after {
+  content: "";
+  position: absolute;
+  inset: 17px;
+  border: 1px solid #af8d4e66;
+  pointer-events: none;
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+}
+
+.tag {
+  display: inline-block;
+  padding: 6px 20px;
+  border: 1px solid var(--gold);
+  color: var(--green);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 2px;
+  background: #b08a4812;
+}
+
+.hero h1 {
+  color: var(--green);
+  font-family: 'Amiri', serif;
+  font-size: clamp(48px, 6vw, 83px);
+  font-weight: 700;
+  line-height: 1.35;
+  margin: 23px 0;
+}
+
+.hero h1 span {
+  color: var(--gold);
+}
+
+.hero p {
+  max-width: 520px;
+  color: #626253;
+  font-size: 15px;
+  line-height: 2.3;
+  margin-bottom: 30px;
+}
+
+.main-btn {
+  display: inline-block;
+  background: var(--green);
+  color: var(--paper-light);
+  padding: 13px 28px;
+  text-decoration: none;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid var(--gold);
+  box-shadow: 5px 5px 0 #b08a4840;
+  transition: .3s;
+}
+
+.main-btn:hover {
+  background: var(--gold);
+  color: var(--deep);
+  transform: translateY(-3px);
+}
+
+/* ===== الإطار المعماري للصورة ===== */
+
+.portrait {
+  position: relative;
+  width: min(100%, 370px);
+  height: 465px;
+  justify-self: center;
+  padding: 12px;
+  background: var(--green);
+  border: 2px solid var(--gold);
+  border-radius: 190px 190px 5px 5px;
+  box-shadow: 0 18px 45px #263b2e33;
+}
+
+.portrait::before {
+  content: "";
+  position: absolute;
+  inset: 20px;
+  border: 1px solid var(--gold-light);
+  border-radius: 180px 180px 2px 2px;
+  z-index: 2;
+  pointer-events: none;
+}
+
+.portrait::after {
+  content: "۞";
+  position: absolute;
+  bottom: -27px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: var(--gold);
+  font-size: 43px;
+  line-height: 1;
+  z-index: 3;
+}
+
+.portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  border-radius: 180px 180px 2px 2px;
+}
+
+/* ===== أقسام المتحف ===== */
+
+section:not(.hero) {
+  padding: 85px 9%;
+}
+
+section h2 {
+  font-family: 'Amiri', serif;
+  text-align: center;
+  font-size: clamp(31px, 4vw, 43px);
+  font-weight: 700;
+  margin-bottom: 37px;
+  color: var(--gold-light);
+}
+
+section h2::after {
+  content: "۞";
+  display: block;
+  color: var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 24px;
+  line-height: 1;
+  margin-top: 9px;
+}
+
+/* ===== قاعة السيرة ===== */
+
+#about {
+  background:
+    linear-gradient(rgba(12,37,27,.94), rgba(12,37,27,.96)),
+    repeating-linear-gradient(45deg, transparent 0 18px, #ffffff08 18px 19px);
+  border-top: 3px solid var(--gold);
+  border-bottom: 3px solid var(--gold);
+}
+
+#about p {
+  max-width: 900px;
+  margin: auto;
+  padding: 33px 45px;
+  color: #e7dfc9;
+  font-family: 'Amiri', serif;
+  font-size: 24px;
+  line-height: 2.35;
+  text-align: center;
+  border: 1px solid var(--line);
+  outline: 1px solid #b08a4822;
+  outline-offset: 6px;
+  background: #ffffff06;
+}
+
+/* ===== المكتبة القرآنية ===== */
+
+#library {
+  background:
+    radial-gradient(ellipse at center top, #d7c79d35, transparent 65%),
+    var(--paper);
+  color: var(--ink);
+}
+
+#library h2 {
+  color: var(--green);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  gap: 13px;
+  max-width: 800px;
+  margin: 0 auto 38px;
+}
+
+.filters input,
+.filters select {
+  flex: 1;
+  min-width: 210px;
+  padding: 14px 17px;
+  font-family: inherit;
+  color: var(--ink);
+  background: var(--paper-light);
+  border: 1px solid #ae925b88;
+  outline: none;
+  border-radius: 2px;
+  transition: .3s;
+}
+
+.filters input:focus,
+.filters select:focus {
+  border-color: var(--green);
+  box-shadow: 0 0 0 3px #173b2c12;
+}
+
+.filters input::placeholder {
+  color: #89836e;
+}
+
+/* ===== مقتنيات السور ===== */
+
+.surah-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(225px, 1fr));
+  gap: 17px;
+}
+
+.surah-card {
+  min-height: 88px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 17px;
+  background: var(--paper-light);
+  color: var(--green);
+  border: 1px solid #b08a4855;
+  border-bottom: 3px solid var(--gold);
+  box-shadow: 0 5px 12px #263b2e0c;
+  transition: .3s;
+}
+
+.surah-card:hover {
+  transform: translateY(-5px);
+  background: white;
+  border-bottom-color: var(--green);
+  box-shadow: 0 12px 25px #263b2e20;
+}
+
+.surah-card button {
+  cursor: pointer;
+  padding: 8px 12px;
+  color: var(--green);
+  background: #b08a4818;
+  border: 1px solid #b08a4877;
+  font-family: inherit;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.surah-card button:hover {
+  background: var(--green);
+  color: var(--paper-light);
+}
+
+/* ===== مشغل التلاوات ===== */
+
+.player {
+  max-width: 850px;
+  margin: 48px auto 0;
+  padding: 28px;
+  text-align: center;
+  background: var(--green);
+  color: var(--paper);
+  border: 2px solid var(--gold);
+  box-shadow: 8px 8px 0 #b08a4833;
+}
+
+.player h3 {
+  font-family: 'Amiri', serif;
+  color: var(--gold-light);
+  font-size: 27px;
+  margin-bottom: 17px;
+}
+
+.player audio {
+  display: block;
+  width: 100%;
+  margin-top: 18px;
+  accent-color: var(--gold);
+}
+
+.player-controls {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.player-controls button,
+.theme-btn {
+  color: var(--gold-light);
+  background: #ffffff0b;
+  border: 1px solid var(--gold);
+  padding: 10px 17px;
+  cursor: pointer;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  transition: .25s;
+}
+
+.player-controls button:hover,
+.theme-btn:hover {
+  background: var(--gold);
+  color: var(--deep);
+}
+
+/* ===== قاعة المفضلة ===== */
+
+#favorites {
+  background: var(--deep);
+  border-top: 2px solid var(--gold);
+}
+
+.favorite-count {
+  color: var(--gold-light);
+  font-weight: 700;
+  text-align: center;
+  margin-bottom: 22px;
+}
+
+#favoriteList {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 15px;
+}
+
+/* ===== ختام الزيارة ===== */
+
+footer {
+  padding: 40px 20px;
+  text-align: center;
+  color: var(--gold-light);
+  background: #07170f;
+  border-top: 3px double var(--gold);
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  line-height: 2.2;
+}
+
+footer span {
+  color: #b7ad95;
+  font-size: 15px;
+}
+
+/* ===== الوضع النهاري ===== */
+
+body.light-mode {
+  background: #f5eedf;
+  color: var(--ink);
+}
+
+body.light-mode header {
+  background: #f4eddd;
+}
+
+body.light-mode nav a {
+  color: var(--green);
+}
+
+body.light-mode #about,
+body.light-mode #favorites {
+  background: #e2d8bd;
+}
+
+body.light-mode #about p {
+  color: var(--green);
+}
+
+body.light-mode .player {
+  background: #e2d8bd;
+  color: var(--green);
+}
+
+body.light-mode .player h3 {
+  color: var(--green);
+}
+
+body.light-mode .player-controls button,
+body.light-mode .theme-btn {
+  color: var(--green);
+}
+
+body.light-mode footer {
+  background: #e2d8bd;
+  color: var(--green);
+}
+
+/* ===== استجابة الهواتف ===== */
+
+@media (max-width: 800px) {
+  header {
+    padding: 13px 4%;
+  }
+
+  .hero {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+    padding: 65px 7%;
+  }
+
+  .portrait {
+    width: min(80%, 320px);
+    height: 390px;
+  }
+
+  .hero p {
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  section:not(.hero) {
+    padding: 65px 6%;
+  }
+}
+
+@media (max-width: 560px) {
+  header {
+    position: relative;
+    flex-direction: column;
+    gap: 9px;
+  }
+
+  nav {
+    justify-content: center;
+    gap: 3px;
+  }
+
+  nav a {
+    padding: 7px 8px;
+    font-size: 11px;
+  }
+
+  .logo {
+    font-size: 25px;
+  }
+
+  .hero {
+    padding: 50px 7%;
+  }
+
+  .hero-content {
+    order: 2;
+  }
+
+  .portrait {
+    order: 1;
+    height: 340px;
+  }
+
+  .hero h1 {
+    font-size: 52px;
+  }
+
+  #about p {
+    padding: 24px;
+    font-size: 21px;
+  }
+
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters input,
+  .filters select {
+    width: 100%;
+  }
+
+  .surah-grid,
+  #favoriteList {
+    grid-template-columns: 1fr;
+  }
+
+  .player {
+    padding: 20px;
+  }
+
+  .player-controls button {
+    font-size: 11px;
+    padding: 9px 11px;
+  }
+}
+
+/* ===== أزرار متحف مقام التلاوة ===== */
+
+.main-btn,
+.surah-card button,
+.player-controls button,
+.theme-btn {
+  font-family: 'Readex Pro', sans-serif;
+  font-weight: 700;
+  border: 1px solid #b08a48;
+  border-radius: 7px;
+  transition: all .25s ease;
+  cursor: pointer;
+  position: relative;
+  overflow: hidden;
+}
+
+/* زر الاستماع الرئيسي */
+
+.main-btn {
+  background: linear-gradient(135deg, #244b37, #102b1e);
+  color: #f0d9a4;
+  padding: 13px 30px;
+  box-shadow: 0 5px 0 #9a773c;
+}
+
+/* أزرار السور */
+
+.surah-card button {
+  background: #173b2c;
+  color: #e9d4a0;
+  padding: 9px 15px;
+  border-radius: 5px;
+  font-size: 12px;
+}
+
+/* أزرار المشغل */
+
+.player-controls button,
+.theme-btn {
+  background: #173b2c;
+  color: #e9d4a0;
+  padding: 11px 20px;
+  border-radius: 5px;
+  font-size: 12px;
+  box-shadow: 0 3px 0 #081a11;
+}
+
+/* تأثير المرور */
+
+.main-btn:hover,
+.surah-card button:hover,
+.player-controls button:hover,
+.theme-btn:hover {
+  background: linear-gradient(135deg, #d9bd80, #b08a48);
+  color: #10271b;
+  border-color: #f1dba8;
+  transform: translateY(-3px);
+  box-shadow: 0 7px 18px #0003;
+}
+
+/* تأثير الضغط */
+
+.main-btn:active,
+.surah-card button:active,
+.player-controls button:active,
+.theme-btn:active {
+  transform: translateY(1px);
+  box-shadow: none;
+}
+
+/* إطار التركيز */
+
+button:focus-visible,
+a:focus-visible {
+  outline: 2px solid #d9bd80;
+  outline-offset: 4px;
+}
+
+.museum-card {
+  min-height: 100px;
+  gap: 12px;
+}
+
+.surah-info {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+}
+
+.surah-number {
+  width: 43px;
+  height: 43px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  color: #f4e4bd;
+  background: #173b2c;
+  border: 1px solid #b08a48;
+  border-radius: 50%;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.surah-details {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.surah-details strong {
+  color: #173b2c;
+  font-size: 15px;
+}
+
+.surah-details small {
+  color: #887653;
+  font-size: 10px;
+}
+
+.surah-actions {
+  display: flex;
+  gap: 6px;
+  flex-shrink: 0;
+}
+
+/* =================================
+   أجنحة متحف مقام التلاوة
+================================= */
+
+/* عناوين الأجنحة */
+
+.section-heading {
+  text-align: center;
+  margin-bottom: 45px;
+}
+
+.section-heading .tag {
+  margin-bottom: 12px;
+}
+
+.section-heading h2 {
+  margin: 12px 0;
+}
+
+.section-heading p {
+  color: #b9b39f;
+  font-size: 14px;
+}
+
+/* جناح رحلة الشيخ */
+
+.journey-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, #b08a4814, transparent 60%),
+    #10291f;
+  border-top: 1px solid #b08a4855;
+  border-bottom: 1px solid #b08a4855;
+}
+
+.museum-timeline {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 17px;
+}
+
+.history-card {
+  position: relative;
+  padding: 30px 20px;
+  min-height: 260px;
+  background: linear-gradient(145deg, #1b3c2c, #10271c);
+  border: 1px solid #b08a4870;
+  border-radius: 5px;
+  text-align: center;
+  transition: .3s ease;
+}
+
+.history-card:hover {
+  transform: translateY(-8px);
+  border-color: #e1c17b;
+  box-shadow: 0 15px 35px #0004;
+}
+
+.history-year {
+  display: inline-block;
+  padding: 5px 13px;
+  color: #ead6a5;
+  border: 1px solid #b08a48;
+  font-size: 11px;
+  border-radius: 3px;
+}
+
+.history-icon {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  margin: 22px auto 15px;
+  color: #d9bd80;
+  border: 1px solid #b08a48;
+  border-radius: 50%;
+  font-family: 'Amiri', serif;
+  font-size: 29px;
+  background: #b08a4810;
+}
+
+.history-card h3 {
+  color: #e9d4a0;
+  font-family: 'Amiri', serif;
+  font-size: 22px;
+  margin-bottom: 10px;
+}
+
+.history-card p {
+  color: #c0c9bb;
+  font-size: 12px;
+  line-height: 2.1;
+}
+
+/* معرض مختارات التلاوة */
+
+.selections-section {
+  background:
+    radial-gradient(ellipse at 50% 0%, #c2a36522, transparent 65%),
+    #eee5d0;
+}
+
+.selections-section .section-heading p {
+  color: #777565;
+}
+
+.selections-section h2 {
+  color: #173b2c;
+}
+
+.selection-grid {
+  max-width: 1100px;
+  margin: auto;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+}
+
+.selection-card {
+  min-height: 240px;
+  padding: 25px 20px;
+  position: relative;
+  overflow: hidden;
+  text-align: center;
+  background: linear-gradient(145deg, #fffaf0, #e5d9bb);
+  border: 1px solid #b08a4877;
+  border-bottom: 4px solid #a98442;
+  border-radius: 5px;
+  box-shadow: 0 7px 22px #263b2e12;
+  transition: .3s ease;
+}
+
+.selection-card:hover {
+  transform: translateY(-7px);
+  box-shadow: 0 16px 30px #263b2e22;
+  border-bottom-color: #173b2c;
+}
+
+.selection-number {
+  position: absolute;
+  top: 12px;
+  left: 14px;
+  color: #a98442;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+.selection-symbol {
+  width: 56px;
+  height: 56px;
+  display: grid;
+  place-items: center;
+  margin: 12px auto;
+  color: #b08a48;
+  border: 1px solid #b08a4880;
+  border-radius: 50%;
+  font-family: 'Amiri', serif;
+  font-size: 29px;
+}
+
+.selection-card h3 {
+  color: #173b2c;
+  font-family: 'Amiri', serif;
+  font-size: 25px;
+  margin: 6px 0;
+}
+
+.selection-card p {
+  color: #777565;
+  font-size: 12px;
+  margin-bottom: 16px;
+}
+
+.selection-card button {
+  display: inline-block;
+  padding: 10px 18px;
+  color: #f0dfb8;
+  background: #173b2c;
+  border: 1px solid #b08a48;
+  border-radius: 4px;
+  font-family: 'Readex Pro', sans-serif;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+
+.selection-card button:hover {
+  color: #173b2c;
+  background: #d9bd80;
+  transform: translateY(-3px);
+}
+
+/* الوضع النهاري */
+
+body.light-mode .journey-section {
+  background: #e4dcc8;
+}
+
+body.light-mode .history-card {
+  background: #f7f0df;
+}
+
+body.light-mode .history-card h3 {
+  color: #173b2c;
+}
+
+body.light-mode .history-card p {
+  color: #647064;
+}
+
+/* الأجهزة اللوحية */
+
+@media (max-width: 900px) {
+  .museum-timeline {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .selection-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+/* الهواتف */
+
+@media (max-width: 560px) {
+  .museum-timeline,
+  .selection-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .history-card {
+    min-height: auto;
+    padding: 25px 20px;
+  }
+
+  .selection-card {
+    min-height: 220px;
+  }
+
+  .section-heading {
+    margin-bottom: 30px;
+  }
+}
+
+
+/* تثبيت تطبيق مقام التلاوة */
+.install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  white-space: nowrap;
+  border: 1px solid var(--gold);
+  border-radius: 4px;
+  padding: 9px 14px;
+  color: var(--gold-light);
+  background: rgba(176,138,72,.10);
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: .25s;
+}
+.install-btn:hover {
+  background: var(--gold);
+  color: var(--deep);
+  transform: translateY(-2px);
+}
+.install-btn[hidden] { display: none !important; }
+@media (max-width: 800px) {
+  header { flex-wrap: wrap; }
+  .install-btn { order: 3; }
+}

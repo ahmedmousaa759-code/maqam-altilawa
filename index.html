@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0c251b">
+  <meta name="description" content="مقام التلاوة — متحف رقمي لتلاوات الشيخ محمد صديق المنشاوي وسيرته ومكتبته القرآنية.">
+  <meta name="application-name" content="مقام التلاوة">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="مقام التلاوة">
+  <title>مقام التلاوة | الشيخ محمد صديق المنشاوي</title>
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+  <link rel="apple-touch-icon" href="./icons/apple-touch-icon.png">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <div class="site">
+
+  <header>
+    <div class="logo">☪ مقام التلاوة</div>
+    <button id="installBtn" class="install-btn" type="button" hidden>⬇ تثبيت التطبيق</button>
+    <nav>
+      <a href="#home">الرئيسية</a>
+      <a href="#about">السيرة الذاتية</a>
+      <a href="#journey">رحلة الشيخ</a>
+      <a href="#selections">مختارات التلاوة</a>
+      <a href="#library">المكتبة</a>
+      <a href="#favorites">المفضلة</a>
+    </nav>
+  </header>
+
+  <!-- الواجهة الرئيسية -->
+  <section class="hero" id="home">
+    <div class="hero-content">
+      <span class="tag">الصوت الباكي</span>
+      <h1>محمد صديق<br><span>المنشاوي</span></h1>
+      <p>
+        صوتٌ يسكن القلب قبل أن يبلغ الأذن،
+        وتلاوةٌ تبقى خالدة عبر الأجيال.
+      </p>
+      <a href="#library" class="main-btn">استمع إلى تلاواته</a>
+    </div>
+
+    <div class="portrait">
+      <img
+        src="https://upload.wikimedia.org/wikipedia/commons/e/ee/Elminshwey.jpg"
+        alt="الشيخ محمد صديق المنشاوي"
+      >
+    </div>
+  </section>
+
+  <!-- السيرة الذاتية -->
+  <section id="about">
+    <h2>رحلة مع القرآن الكريم</h2>
+    <p>
+      وُلد بالمنشأة في صعيد مصر سنة ١٩٢٠م لبيتٍ
+      توارث القرآن جيلًا بعد جيل، وحفظ القرآنَ
+      في الثامنة من عمره.
+
+      لقَّبه الناس «الصوت الباكي»: خشوعٌ يبلغ
+      القلبَ قبل الأذن، وإتقانٌ في القراءات
+      جعل تلاوته مدرسةً قائمة بذاتها.
+
+      رحل سنة ١٩٦٩م، وبقي صوتُه حيًّا بين الناس
+      تتعلم منه الأجيال.
+    </p>
+  </section>
+
+  <!-- رحلة الشيخ -->
+  <section id="journey" class="journey-section">
+
+    <div class="section-heading">
+      <span class="tag">سيرة ومسيرة</span>
+      <h2>محطات في حياة الشيخ</h2>
+      <p>رحلة صوتٍ ارتبط اسمه بالخشوع والتدبر.</p>
+    </div>
+
+    <div class="museum-timeline">
+
+      <article class="history-card">
+        <span class="history-year">1920</span>
+        <div class="history-icon">✦</div>
+        <h3>الميلاد والنشأة</h3>
+        <p>
+          وُلد الشيخ محمد صديق المنشاوي
+          في المنشأة بصعيد مصر، وسط أسرة
+          عُرفت بحفظ القرآن الكريم.
+        </p>
+      </article>
+
+      <article class="history-card">
+        <span class="history-year">سن الثامنة</span>
+        <div class="history-icon">۞</div>
+        <h3>حفظ القرآن الكريم</h3>
+        <p>
+          أتم حفظ القرآن الكريم في طفولته،
+          لتبدأ رحلته مع كتاب الله.
+        </p>
+      </article>
+
+      <article class="history-card">
+        <span class="history-year">مسيرته القرآنية</span>
+        <div class="history-icon">❖</div>
+        <h3>الصوت الباكي</h3>
+        <p>
+          اشتهر بصوته الخاشع وأدائه المؤثر،
+          وأصبح من الأسماء البارزة في
+          عالم التلاوة المصرية.
+        </p>
+      </article>
+
+      <article class="history-card">
+        <span class="history-year">1969</span>
+        <div class="history-icon">✧</div>
+        <h3>رحيل وبقاء الأثر</h3>
+        <p>
+          رحل الشيخ عن عالمنا، وبقيت
+          تلاواته إرثًا صوتيًا تتناقله
+          الأجيال.
+        </p>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- مختارات التلاوة -->
+  <section id="selections" class="selections-section">
+
+    <div class="section-heading">
+      <span class="tag">من الأرشيف الصوتي</span>
+      <h2>مختارات من التلاوات</h2>
+      <p>اختر سورة واستمع إليها بصوت الشيخ المنشاوي.</p>
+    </div>
+
+    <div class="selection-grid">
+
+      <article class="selection-card">
+        <div class="selection-number">01</div>
+        <div class="selection-symbol">۞</div>
+        <h3>سورة الفاتحة</h3>
+        <p>فاتحة الكتاب</p>
+        <button type="button" data-museum-surah="1">
+          ▶ استمع الآن
+        </button>
+      </article>
+
+      <article class="selection-card">
+        <div class="selection-number">02</div>
+        <div class="selection-symbol">۞</div>
+        <h3>سورة البقرة</h3>
+        <p>أطول سور القرآن الكريم</p>
+        <button type="button" data-museum-surah="2">
+          ▶ استمع الآن
+        </button>
+      </article>
+
+      <article class="selection-card">
+        <div class="selection-number">18</div>
+        <div class="selection-symbol">۞</div>
+        <h3>سورة الكهف</h3>
+        <p>نور وتدبر</p>
+        <button type="button" data-museum-surah="18">
+          ▶ استمع الآن
+        </button>
+      </article>
+
+      <article class="selection-card">
+        <div class="selection-number">19</div>
+        <div class="selection-symbol">۞</div>
+        <h3>سورة مريم</h3>
+        <p>آيات من سورة مريم</p>
+        <button type="button" data-museum-surah="19">
+          ▶ استمع الآن
+        </button>
+      </article>
+
+      <article class="selection-card">
+        <div class="selection-number">55</div>
+        <div class="selection-symbol">۞</div>
+        <h3>سورة الرحمن</h3>
+        <p>فبأي آلاء ربكما تكذبان</p>
+        <button type="button" data-museum-surah="55">
+          ▶ استمع الآن
+        </button>
+      </article>
+
+      <article class="selection-card">
+        <div class="selection-number">67</div>
+        <div class="selection-symbol">۞</div>
+        <h3>سورة الملك</h3>
+        <p>تبارك الذي بيده الملك</p>
+        <button type="button" data-museum-surah="67">
+          ▶ استمع الآن
+        </button>
+      </article>
+
+    </div>
+
+  </section>
+
+  <!-- المكتبة الكاملة -->
+  <section id="library">
+    <h2>مكتبة التلاوات</h2>
+
+    <div class="filters">
+      <select id="type">
+        <option value="murattal">المصحف المرتل</option>
+        <option value="mujawwad">المصحف المجود</option>
+      </select>
+
+      <input
+        id="search"
+        type="text"
+        placeholder="ابحث عن سورة..."
+      >
+    </div>
+
+    <div id="surahList" class="surah-grid"></div>
+
+    <div class="player">
+      <h3 id="playing">اختر سورة للاستماع</h3>
+
+      <div class="player-controls">
+        <button id="prevBtn" type="button">⏮ السابق</button>
+        <button id="nextBtn" type="button">التالي ⏭</button>
+        <button id="themeBtn" class="theme-btn" type="button">
+          ☀️ الوضع النهاري
+        </button>
+      </div>
+
+      <audio id="audio" controls preload="none"></audio>
+    </div>
+  </section>
+
+  <!-- المفضلة -->
+  <section id="favorites">
+    <h2>⭐ السور المفضلة</h2>
+    <div id="favoriteCount" class="favorite-count"></div>
+    <div id="favoriteList"></div>
+  </section>
+
+  <!-- التذييل -->
+  <footer>
+    رحم الله الشيخ محمد صديق المنشاوي
+    <br>
+    موقع مقام التلاوة
+    <br>
+    <span>صوتٌ بقي في القلوب</span>
+  </footer>
+
+</div>
+    <script  src="./script.js"></script>
+
+  
+<script src="./script.js" defer></script>
+</body>
+</html>
